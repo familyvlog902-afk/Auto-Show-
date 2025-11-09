@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Monetag Ad Viewer</title>
+
+<!-- ✅ Monetag SDK (replace YOUR_ZONE_ID with your real ID) -->
+<script src='//libtl.com/sdk.js' data-zone='10138257' data-sdk='show_10138257'></script>
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #fff;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.15);
+  width: 90%;
+  max-width: 400px;
+}
+h1 {
+  font-size: 1.7em;
+  margin-bottom: 10px;
+}
+p {
+  font-size: 1em;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+button {
+  background: #2563eb;
+  border: none;
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 1em;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+button:hover {
+  background: #1d4ed8;
+}
+footer {
+  position: absolute;
+  bottom: 10px;
+  font-size: 0.85em;
+  color: #64748b;
+}
+</style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>🎬 Monetag Rewarded Ad</h1>
+    <p>Click the button below to show a rewarded ad.</p>
+    <button id="showAdBtn">Show Ad</button>
+    <div id="status" style="margin-top:15px; font-size:0.9em; color:#94a3b8;"></div>
+  </div>
+  <footer>Powered by Monetag</footer>
+
+<script>
+// Wait until SDK is ready
+document.addEventListener("DOMContentLoaded", function() {
+  const btn = document.getElementById("showAdBtn");
+  const status = document.getElementById("status");
+
+  // Check if SDK loaded correctly
+  if (typeof show_10138257 !== "function") {
+    status.innerText = "⚠️ SDK not loaded. Please check your Zone ID or HTTPS domain.";
+    alert("SDK not loaded! Please check your Monetag zone setup or HTTPS site.");
+    return;
+  }
+
+  // When user clicks button
+  btn.addEventListener("click", function() {
+    status.innerText = "⏳ Loading ad...";
+    show_10138257()
+      .then(() => {
+        status.innerText = "✅ Ad shown successfully!";
+      })
+      .catch(e => {
+        status.innerText = "❌ Ad failed to load. Please try again.";
+        console.error("Monetag Ad Error:", e);
+        alert("⚠️ Ad failed to load. Check your Monetag Zone ID or internet connection.");
+      });
+  });
+});
+</script>
+</body>
+</html>
